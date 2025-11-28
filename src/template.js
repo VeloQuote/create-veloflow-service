@@ -100,9 +100,15 @@ async function addAIDependencies(targetDir, provider) {
   };
 
   const dependency = dependencies[provider];
-  if (dependency && !content.includes(dependency.split('>=')[0])) {
-    content += `\n# AI Provider\n${dependency}\n`;
-    await fs.writeFile(requirementsPath, content, 'utf-8');
+  if (dependency) {
+    // Check if dependency is already installed (not commented out)
+    const depName = dependency.split('>=')[0];
+    const isAlreadyInstalled = new RegExp(`^\\s*${depName}>=`, 'm').test(content);
+
+    if (!isAlreadyInstalled) {
+      content += `\n# AI Provider\n${dependency}\n`;
+      await fs.writeFile(requirementsPath, content, 'utf-8');
+    }
   }
 }
 
