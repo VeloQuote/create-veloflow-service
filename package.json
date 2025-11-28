@@ -1,0 +1,44 @@
+{
+  "name": "create-veloflow-service",
+  "version": "1.0.0",
+  "description": "CLI tool to create new VeloFlow Lambda services from template",
+  "main": "src/index.js",
+  "bin": {
+    "create-veloflow-service": "./bin/create-veloflow-service"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "veloflow",
+    "lambda",
+    "aws",
+    "serverless",
+    "scaffold",
+    "cli",
+    "generator",
+    "template"
+  ],
+  "author": "VeloQuote",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/VeloQuote/create-veloflow-service.git"
+  },
+  "bugs": {
+    "url": "https://github.com/VeloQuote/create-veloflow-service/issues"
+  },
+  "homepage": "https://github.com/VeloQuote/create-veloflow-service#readme",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "inquirer": "^8.2.5",
+    "ora": "^5.4.1",
+    "fs-extra": "^11.2.0",
+    "degit": "^2.8.4",
+    "validate-npm-package-name": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
